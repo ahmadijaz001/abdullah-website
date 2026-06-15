@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  EMADRASSA design tokens.
+  Semantic colors map to the brand palette (emerald / royal gold / ivory / navy / ink).
+  HSL values are derived from the brand hex tokens.
+*/
+@layer base {
+  :root {
+    --background: 45 33% 96%; /* Ivory #F8F6F0 */
+    --foreground: 150 47% 8%; /* Ink #0A1B12 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 47% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 47% 8%;
+
+    --primary: 152 70% 19%; /* Emerald #0F5132 */
+    --primary-foreground: 45 33% 96%;
+
+    --secondary: 46 65% 52%; /* Royal Gold #D4AF37 */
+    --secondary-foreground: 150 47% 8%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 150 12% 38%;
+
+    --accent: 46 65% 52%; /* Gold accent */
+    --accent-foreground: 150 47% 8%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 45 33% 96%;
+
+    --border: 150 12% 86%;
+    --input: 150 12% 84%;
+    --ring: 46 65% 52%; /* Gold focus ring */
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Visible, accessible keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-balance;
+  }
+  ::selection {
+    @apply bg-gold/30 text-ink;
+  }
+}
+
+@layer components {
+  /* Gold hairline divider used between sections */
+  .hairline-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 175, 55, 0) 0%,
+      rgba(212, 175, 55, 0.6) 50%,
+      rgba(212, 175, 55, 0) 100%
+    );
+  }
+
+  /* Section vertical rhythm */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Small uppercase eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-gold;
+  }
+
+  /* Gold gradient text for select emphasis */
+  .text-gold-gradient {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Khatam motif respects reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
