@@ -5,16 +5,16 @@
  */
 
 export const contactConfig = {
-  // TODO(owner): your real WhatsApp business number, digits only.
-  // Example: US +1 (555) 123-4567  ->  "15551234567"
-  whatsappNumber: "15551234567",
+  // Real WhatsApp business number, digits only (no "+", spaces or dashes).
+  // +92 312 0045566 (Pakistan)
+  whatsappNumber: "923120045566",
 
   whatsappDefaultMessage:
     "Assalamu Alaikum, I would like to learn more about EMADRASSA courses.",
 
-  // TODO(owner): real public phone + email.
-  phoneDisplay: "+1 (555) 123-4567",
-  phoneHref: "+15551234567",
+  // Public phone (matches the WhatsApp number). TODO(owner): update email below.
+  phoneDisplay: "+92 312 0045566",
+  phoneHref: "+923120045566",
 
   email: "info@emadrassa.com",
   // Internal address that receives new-lead notifications.
