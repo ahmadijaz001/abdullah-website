@@ -18,7 +18,7 @@ export const contactConfig = {
 
   email: "info@alnahdaacademy.com",
   // Internal address that receives new-lead notifications (form submissions).
-  adminEmail: "ahmaaddkhann@gmail.com",
+  adminEmail: "alnahdaacademy99@gmail.com",
   // The "from" address transactional emails are sent as.
   // Must be a verified domain in Resend. TODO(owner).
   fromEmail: "Alnahda Academy <noreply@alnahdaacademy.com>",
