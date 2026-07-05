@@ -52,9 +52,11 @@ export function LeadForm({
     resolver: zodResolver(leadSchema),
     defaultValues: {
       source,
-      course: defaultCourse ?? "",
+      // Compact variant has no course/age selects, so default them to valid
+      // values here — react-hook-form reads state, not hidden-input `value`.
+      course: defaultCourse ?? (compact ? "Not sure yet — help me choose" : ""),
       country: "",
-      ageGroup: "",
+      ageGroup: compact ? "Adult (18+)" : "",
       company: "",
     },
   });
@@ -245,11 +247,12 @@ export function LeadForm({
         )}
       </div>
 
-      {/* Compact variant still needs a course + age value; default sensibly. */}
+      {/* Compact variant still needs course + age registered; their values come
+          from defaultValues above. */}
       {compact && (
         <>
-          <input type="hidden" value={defaultCourse ?? "Not sure yet — help me choose"} {...register("course")} />
-          <input type="hidden" value="Adult (18+)" {...register("ageGroup")} />
+          <input type="hidden" {...register("course")} />
+          <input type="hidden" {...register("ageGroup")} />
         </>
       )}
 
