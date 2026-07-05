@@ -12,9 +12,9 @@ import { counters } from "@/config/counters";
 export const metadata = buildMetadata({
   title: "About Us — A Premium Online Islamic Academy",
   description:
-    "EMADRASSA is a premium online Islamic academy on a mission to make authentic, high-quality Quran and Islamic education accessible to every Muslim family worldwide.",
+    "Alnahda Academy is a premium online Islamic academy on a mission to make authentic, high-quality Quran and Islamic education accessible to every Muslim family worldwide.",
   path: "/about",
-  keywords: ["online Quran academy", "best online Quran academy", "about EMADRASSA"],
+  keywords: ["online Quran academy", "best online Quran academy", "about Alnahda Academy"],
 });
 
 const values = [
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Authentic Islamic education, beautifully delivered"
-        lead="EMADRASSA exists to make world-class Quran and Islamic learning accessible to every family — wherever they are, whatever their starting point."
+        lead="Alnahda Academy exists to make world-class Quran and Islamic learning accessible to every family — wherever they are, whatever their starting point."
         breadcrumbs={[{ name: "About", path: "/about" }]}
       />
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink/80">
               <p>
                 Too many Muslims around the world struggle to find qualified, trustworthy teachers
-                nearby — or the time to travel to them. EMADRASSA was built to remove those barriers
+                nearby — or the time to travel to them. Alnahda Academy was built to remove those barriers
                 entirely, bringing certified teachers directly into your home through focused,
                 one-on-one online classes.
               </p>

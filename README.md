@@ -1,6 +1,6 @@
-# EMADRASSA — Premium Online Islamic Academy
+# Alnahda Academy — Premium Online Islamic Academy
 
-A production-ready marketing & lead-generation website for **EMADRASSA**, a premium online Islamic education platform offering one-on-one Quran and Islamic studies with certified teachers.
+A production-ready marketing & lead-generation website for **Alnahda Academy**, a premium online Islamic education platform offering one-on-one Quran and Islamic studies with certified teachers.
 
 Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **shadcn/ui-style components**, **Framer Motion**, **React Hook Form + Zod**, and a Supabase-/Resend-ready lead pipeline. Optimised for SEO, accessibility and Core Web Vitals.
 

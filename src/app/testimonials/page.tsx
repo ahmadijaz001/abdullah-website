@@ -13,7 +13,7 @@ import { testimonials } from "@/data/testimonials";
 export const metadata = buildMetadata({
   title: "Testimonials — What Our Students Say",
   description:
-    "Read reviews from EMADRASSA students and parents in the USA, UK, Canada, Australia, UAE and beyond. Real stories of progress in Quran, Tajweed, Hifz and Islamic studies.",
+    "Read reviews from Alnahda Academy students and parents in the USA, UK, Canada, Australia, UAE and beyond. Real stories of progress in Quran, Tajweed, Hifz and Islamic studies.",
   path: "/testimonials",
   keywords: [
     "online Quran classes reviews",
@@ -34,7 +34,7 @@ export default function TestimonialsPage() {
       <PageHero
         eyebrow="Testimonials"
         title="Trusted by families around the world"
-        lead="From first letters to full Hifz, our students and their parents share what learning with EMADRASSA has meant for them."
+        lead="From first letters to full Hifz, our students and their parents share what learning with Alnahda Academy has meant for them."
         breadcrumbs={[{ name: "Testimonials", path: "/testimonials" }]}
       />
 

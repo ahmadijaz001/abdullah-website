@@ -48,7 +48,7 @@ export const courses: Course[] = [
     duration: "2–4 months (typical)",
     pricePlanId: "starter",
     tagline: "The proven first step to reading the Quran correctly.",
-    seoTitle: "Noorani Qaida Online — Learn Quran Reading From Scratch | EMADRASSA",
+    seoTitle: "Noorani Qaida Online — Learn Quran Reading From Scratch | Alnahda Academy",
     metaDescription:
       "Learn Noorani Qaida online with certified teachers. The complete beginner foundation for Arabic letters, sounds and Tajweed rules. 3 free trial classes for kids & adults.",
     keywords: [
@@ -113,7 +113,7 @@ export const courses: Course[] = [
     duration: "6–12 months (typical)",
     pricePlanId: "standard",
     tagline: "Read the Quran fluently, word by word, with proper pronunciation.",
-    seoTitle: "Quran Reading (Nazra) Online — Read Fluently With Tajweed | EMADRASSA",
+    seoTitle: "Quran Reading (Nazra) Online — Read Fluently With Tajweed | Alnahda Academy",
     metaDescription:
       "Online Quran reading (Nazra) classes with certified teachers. Move from letters to fluent, correct recitation of the Quran. One-on-one for kids and adults. 3 free trials.",
     keywords: [
@@ -177,7 +177,7 @@ export const courses: Course[] = [
     duration: "4–10 months (typical)",
     pricePlanId: "standard",
     tagline: "Recite the Quran as it was meant to be recited.",
-    seoTitle: "Online Tajweed Classes — Master Quran Recitation Rules | EMADRASSA",
+    seoTitle: "Online Tajweed Classes — Master Quran Recitation Rules | Alnahda Academy",
     metaDescription:
       "Master Tajweed online with certified teachers. Learn the rules of correct Quran recitation — makharij, ghunnah, madd and more — one-on-one. 3 free trial classes.",
     keywords: [
@@ -242,7 +242,7 @@ export const courses: Course[] = [
     duration: "2–4 years (full Hifz)",
     pricePlanId: "hifz",
     tagline: "A structured, supervised path to memorising the Quran.",
-    seoTitle: "Online Hifz Course — Memorize the Quran With a Personal Teacher | EMADRASSA",
+    seoTitle: "Online Hifz Course — Memorize the Quran With a Personal Teacher | Alnahda Academy",
     metaDescription:
       "Memorize the Quran online with a dedicated Hifz teacher. Structured daily memorisation, revision (sabqi & manzil) and accountability. For kids and adults. 3 free trials.",
     keywords: [
@@ -307,7 +307,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Understand the meaning of what you recite.",
-    seoTitle: "Quran Translation Course Online — Understand the Quran | EMADRASSA",
+    seoTitle: "Quran Translation Course Online — Understand the Quran | Alnahda Academy",
     metaDescription:
       "Online Quran translation course with certified teachers. Understand the word-by-word and verse meaning of the Quran in clear English. One-on-one. 3 free trial classes.",
     keywords: [
@@ -370,7 +370,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Explore the deeper meanings and context of the Quran.",
-    seoTitle: "Tafseer Course Online — Deep Quran Explanation | EMADRASSA",
+    seoTitle: "Tafseer Course Online — Deep Quran Explanation | Alnahda Academy",
     metaDescription:
       "Study Tafseer online with qualified teachers. Understand the context, lessons and scholarly explanation of the Quran, Surah by Surah. One-on-one classes. 3 free trials.",
     keywords: [
@@ -432,7 +432,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Learn the language of the Quran, from alphabet to fluency.",
-    seoTitle: "Learn Arabic Online — Classical & Quranic Arabic Classes | EMADRASSA",
+    seoTitle: "Learn Arabic Online — Classical & Quranic Arabic Classes | Alnahda Academy",
     metaDescription:
       "Learn Arabic online with certified teachers. Classical, Quranic and Modern Standard Arabic — reading, grammar and vocabulary, one-on-one for all levels. 3 free trials.",
     keywords: [
@@ -497,7 +497,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Speak Arabic with confidence in everyday conversations.",
-    seoTitle: "Spoken Arabic Online — Conversational Arabic Classes | EMADRASSA",
+    seoTitle: "Spoken Arabic Online — Conversational Arabic Classes | Alnahda Academy",
     metaDescription:
       "Learn spoken Arabic online with native-level teachers. Practical conversation, everyday vocabulary and confidence, one-on-one. Great for travel, work and family. 3 free trials.",
     keywords: [
@@ -560,7 +560,7 @@ export const courses: Course[] = [
     duration: "Ongoing (age based)",
     pricePlanId: "starter",
     tagline: "Help your child love and live their faith.",
-    seoTitle: "Islamic Studies for Kids Online — Fun, Caring Classes | EMADRASSA",
+    seoTitle: "Islamic Studies for Kids Online — Fun, Caring Classes | Alnahda Academy",
     metaDescription:
       "Online Islamic studies for kids with caring, certified teachers. Aqeedah, Seerah, manners, duas and more — engaging, age-appropriate and one-on-one. 3 free trial classes.",
     keywords: [
@@ -624,7 +624,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Build a confident, practical understanding of your deen.",
-    seoTitle: "Islamic Studies for Adults Online — Learn Your Deen | EMADRASSA",
+    seoTitle: "Islamic Studies for Adults Online — Learn Your Deen | Alnahda Academy",
     metaDescription:
       "Online Islamic studies for adults with qualified teachers. Aqeedah, fiqh of worship, Seerah and practical guidance for daily life, one-on-one. 3 free trial classes.",
     keywords: [
@@ -687,7 +687,7 @@ export const courses: Course[] = [
     duration: "1–3 months (typical)",
     pricePlanId: "starter",
     tagline: "Pray with confidence and connect through supplication.",
-    seoTitle: "Learn Salah & Dua Online — Step-by-Step Prayer Classes | EMADRASSA",
+    seoTitle: "Learn Salah & Dua Online — Step-by-Step Prayer Classes | Alnahda Academy",
     metaDescription:
       "Learn how to pray Salah online, step by step, with certified teachers. Wudu, prayer positions, recitations and essential duas — for kids, adults and reverts. 3 free trials.",
     keywords: [
@@ -751,7 +751,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Learn the words and guidance of the Prophet ﷺ.",
-    seoTitle: "Hadith Course Online — Study the Sunnah of the Prophet ﷺ | EMADRASSA",
+    seoTitle: "Hadith Course Online — Study the Sunnah of the Prophet ﷺ | Alnahda Academy",
     metaDescription:
       "Study Hadith online with qualified teachers. Learn authentic narrations, their meanings and how to live the Sunnah — from collections like the 40 Hadith of An-Nawawi. 3 free trials.",
     keywords: [
@@ -814,7 +814,7 @@ export const courses: Course[] = [
     duration: "Ongoing (level based)",
     pricePlanId: "standard",
     tagline: "Walk through the life of the Prophet Muhammad ﷺ.",
-    seoTitle: "Seerah Course Online — The Life of the Prophet ﷺ | EMADRASSA",
+    seoTitle: "Seerah Course Online — The Life of the Prophet ﷺ | Alnahda Academy",
     metaDescription:
       "Study the Seerah online with qualified teachers. Journey through the life of the Prophet Muhammad ﷺ — his character, struggles and lessons for today. For all ages. 3 free trials.",
     keywords: [
@@ -877,7 +877,7 @@ export const courses: Course[] = [
     duration: "Tailored program",
     pricePlanId: "standard",
     tagline: "A warm, step-by-step start to your journey in Islam.",
-    seoTitle: "Revert Muslim Course Online — New Muslim Classes | EMADRASSA",
+    seoTitle: "Revert Muslim Course Online — New Muslim Classes | Alnahda Academy",
     metaDescription:
       "A supportive online course for new Muslims (reverts). Learn the basics of belief, how to pray, read the Quran and live as a Muslim — one-on-one, judgment-free. 3 free trials.",
     keywords: [
@@ -942,7 +942,7 @@ export const courses: Course[] = [
     duration: "Seasonal (Ramadan)",
     pricePlanId: "plus",
     tagline: "Make the most of the most blessed month.",
-    seoTitle: "Ramadan Quran Course Online — Intensive Ramadan Classes | EMADRASSA",
+    seoTitle: "Ramadan Quran Course Online — Intensive Ramadan Classes | Alnahda Academy",
     metaDescription:
       "Special online Ramadan Quran course. Intensive recitation, Tajweed, memorisation and reflection to maximise the blessed month — for the whole family. Limited seasonal places.",
     keywords: [
@@ -1005,7 +1005,7 @@ export const courses: Course[] = [
     duration: "12–36 months (varies)",
     pricePlanId: "intensive",
     tagline: "Earn a certified, connected chain of Quranic transmission.",
-    seoTitle: "Online Ijazah Program — Certified Quran Recitation Chain | EMADRASSA",
+    seoTitle: "Online Ijazah Program — Certified Quran Recitation Chain | Alnahda Academy",
     metaDescription:
       "Earn your Ijazah online in recitation or memorisation with qualified, certified teachers holding connected chains (sanad). Rigorous, authentic and personalised. 3 free trials.",
     keywords: [
@@ -1069,7 +1069,7 @@ export const courses: Course[] = [
     duration: "6–12 months (varies)",
     pricePlanId: "plus",
     tagline: "Perfect your recitation and earn formal recognition.",
-    seoTitle: "Advanced Tajweed Certification Online — Master Recitation | EMADRASSA",
+    seoTitle: "Advanced Tajweed Certification Online — Master Recitation | Alnahda Academy",
     metaDescription:
       "Advanced Tajweed certification online. Perfect the finer rules of recitation and earn formal recognition with certified teachers. Ideal for aspiring Quran teachers. 3 free trials.",
     keywords: [
@@ -1132,7 +1132,7 @@ export const courses: Course[] = [
     duration: "Ongoing (flexible)",
     pricePlanId: "standard",
     tagline: "Learn together as a family — with a discount for every member.",
-    seoTitle: "Family Quran Classes Online — Learn Together & Save | EMADRASSA",
+    seoTitle: "Family Quran Classes Online — Learn Together & Save | Alnahda Academy",
     metaDescription:
       "Online family Quran classes for parents and children. Each member learns one-on-one at their level, with a 10% discount per additional family member. 3 free trial classes.",
     keywords: [

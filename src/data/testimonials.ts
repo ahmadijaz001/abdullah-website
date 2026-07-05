@@ -59,7 +59,7 @@ export const testimonials: Testimonial[] = [
     role: "Parent",
     location: "Manchester, UK",
     rating: 5,
-    body: "Finding a qualified female teacher for my daughter was important to us, and EMADRASSA matched us perfectly. Professional, punctual and genuinely caring.",
+    body: "Finding a qualified female teacher for my daughter was important to us, and Alnahda Academy matched us perfectly. Professional, punctual and genuinely caring.",
     course: "Islamic Studies for Kids",
   },
 ];

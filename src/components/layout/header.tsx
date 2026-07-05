@@ -35,10 +35,10 @@ export function Header() {
       )}
     >
       <div className="container flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="EMADRASSA home">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Alnahda Academy home">
           <KhatamMark className="h-7 w-7 text-gold" color="#D4AF37" />
           <span className="font-display text-xl font-semibold tracking-tight text-emerald lg:text-2xl">
-            EMADRASSA
+            Alnahda Academy
           </span>
         </Link>
 

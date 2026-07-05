@@ -8,7 +8,7 @@ import { contactConfig } from "@/config/contact";
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How EMADRASSA collects, uses and protects your personal information when you use our website and online classes.",
+    "How Alnahda Academy collects, uses and protects your personal information when you use our website and online classes.",
   path: "/privacy-policy",
 });
 
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
         <LegalContent>
           <p className="text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
           <p>
-            This Privacy Policy explains how {siteConfig.legalName} (&ldquo;EMADRASSA&rdquo;,
+            This Privacy Policy explains how {siteConfig.legalName} (&ldquo;Alnahda Academy&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses, and safeguards your personal
             information when you visit {siteConfig.url} or enrol in our classes. By using our
             website, you agree to the practices described here.

@@ -25,7 +25,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, color: "#D4AF37" }}>
           <div style={{ width: 18, height: 18, background: "#D4AF37", transform: "rotate(45deg)" }} />
-          <div style={{ fontSize: 30, letterSpacing: 4, fontWeight: 700 }}>EMADRASSA</div>
+          <div style={{ fontSize: 30, letterSpacing: 4, fontWeight: 700 }}>Alnahda Academy</div>
         </div>
         <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1, marginTop: 40, maxWidth: 920 }}>
           Learn Quran Online With Expert Teachers Worldwide

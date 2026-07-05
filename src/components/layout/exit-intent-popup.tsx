@@ -56,7 +56,7 @@ export function ExitIntentPopup() {
         </div>
         <div className="px-6 pb-7 pt-5 text-center">
           <DialogDescription className="mx-auto max-w-sm text-[15px] text-muted-foreground">
-            Try EMADRASSA with {pricingPolicy.freeTrialClasses} free one-on-one trial
+            Try Alnahda Academy with {pricingPolicy.freeTrialClasses} free one-on-one trial
             classes — no card required. Meet a certified teacher and see the difference
             for yourself.
           </DialogDescription>

@@ -9,7 +9,7 @@ import { courses, courseCategories } from "@/data/courses";
 export const metadata = buildMetadata({
   title: "Online Quran & Islamic Courses",
   description:
-    "Explore 18 online courses at EMADRASSA — Noorani Qaida, Quran reading, Tajweed, Hifz, Arabic, Tafseer, Islamic studies and more. One-on-one, certified teachers. 3 free trials.",
+    "Explore 18 online courses at Alnahda Academy — Noorani Qaida, Quran reading, Tajweed, Hifz, Arabic, Tafseer, Islamic studies and more. One-on-one, certified teachers. 3 free trials.",
   path: "/courses",
   keywords: [
     "online Quran courses",

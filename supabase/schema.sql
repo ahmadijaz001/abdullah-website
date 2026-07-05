@@ -1,4 +1,4 @@
--- EMADRASSA — leads table (Supabase / Postgres).
+-- Alnahda Academy — leads table (Supabase / Postgres).
 -- Run this in the Supabase SQL editor, then set SUPABASE_URL and
 -- SUPABASE_SERVICE_ROLE_KEY in your environment. See README.
 

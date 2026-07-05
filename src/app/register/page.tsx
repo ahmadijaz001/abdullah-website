@@ -8,7 +8,7 @@ import { pricingPolicy } from "@/config/pricing";
 export const metadata = buildMetadata({
   title: "Student Registration",
   description:
-    "Register as a student at EMADRASSA. Tell us about the learner, choose a course, and we'll set up your free trial classes and a teacher match. Quick, simple and free to start.",
+    "Register as a student at Alnahda Academy. Tell us about the learner, choose a course, and we'll set up your free trial classes and a teacher match. Quick, simple and free to start.",
   path: "/register",
   keywords: ["register for online Quran classes", "enroll Quran classes online", "Quran academy registration"],
 });

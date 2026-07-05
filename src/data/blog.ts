@@ -46,7 +46,7 @@ export const blogCategories: BlogCategory[] = [
   { slug: "ramadan-worship", name: "Ramadan & Worship", description: "Making the most of Ramadan, Salah and everyday worship." },
 ];
 
-const author = "The EMADRASSA Team"; // TODO(owner): use real author names.
+const author = "The Alnahda Academy Team"; // TODO(owner): use real author names.
 
 export const blogPosts: BlogPost[] = [
   {
@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
       { h2: "A comfortable, safe environment" },
       { p: "Many learners — especially adults, reverts and sisters — feel more at ease learning from home. You can request a male or female teacher, learn without self-consciousness, and keep your family's routine intact." },
       { h2: "Getting started" },
-      { p: "The best way to judge online learning is to try it. Most reputable academies, including EMADRASSA, offer free trial classes so you can experience a real lesson before committing. Start with a clear goal — reading fluency, Tajweed, or memorisation — and let your teacher build a plan around it." },
+      { p: "The best way to judge online learning is to try it. Most reputable academies, including Alnahda Academy, offer free trial classes so you can experience a real lesson before committing. Start with a clear goal — reading fluency, Tajweed, or memorisation — and let your teacher build a plan around it." },
     ],
   },
   {

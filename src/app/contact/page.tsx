@@ -9,9 +9,9 @@ import { contactConfig, whatsappLink } from "@/config/contact";
 export const metadata = buildMetadata({
   title: "Contact Us",
   description:
-    "Get in touch with EMADRASSA. Message us on WhatsApp, email us, or send an enquiry and our team will help you find the right course and teacher. We reply within 24 hours.",
+    "Get in touch with Alnahda Academy. Message us on WhatsApp, email us, or send an enquiry and our team will help you find the right course and teacher. We reply within 24 hours.",
   path: "/contact",
-  keywords: ["contact online Quran academy", "Quran classes enquiry", "EMADRASSA contact"],
+  keywords: ["contact online Quran academy", "Quran classes enquiry", "Alnahda Academy contact"],
 });
 
 export default function ContactPage() {

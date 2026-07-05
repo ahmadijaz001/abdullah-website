@@ -33,7 +33,7 @@ import { plans, formatPrice, pricingPolicy } from "@/config/pricing";
 import { whatsappLink } from "@/config/contact";
 
 export const metadata = buildMetadata({
-  title: "EMADRASSA",
+  title: "Alnahda Academy",
   description:
     "Learn Quran online with expert, certified teachers worldwide. One-on-one Quran, Tajweed, Hifz and Islamic studies for kids, adults, sisters and reverts. Book 3 free trial classes.",
   path: "/",
@@ -187,11 +187,11 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ── 5. WHY EMADRASSA ────────────────────────────────────────────── */}
+      {/* ── 5. WHY Alnahda Academy ────────────────────────────────────────────── */}
       <section className="section bg-ivory">
         <div className="container">
           <SectionHeading
-            eyebrow="Why EMADRASSA"
+            eyebrow="Why Alnahda Academy"
             title="A premium learning experience you can trust"
             lead="Everything is designed around your progress, your comfort and your peace of mind."
           />
@@ -256,7 +256,7 @@ export default function HomePage() {
                   <iframe
                     className="absolute inset-0 h-full w-full"
                     src={`https://www.youtube-nocookie.com/embed/${videoTestimonial.youtubeId}`}
-                    title="EMADRASSA student testimonial"
+                    title="Alnahda Academy student testimonial"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -265,7 +265,7 @@ export default function HomePage() {
                   <>
                     <Image
                       src={videoTestimonial.poster}
-                      alt="Families learning with EMADRASSA"
+                      alt="Families learning with Alnahda Academy"
                       fill
                       sizes="(max-width: 768px) 100vw, 768px"
                       className="object-cover"

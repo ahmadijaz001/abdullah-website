@@ -16,10 +16,10 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand + newsletter */}
           <div className="lg:col-span-4">
-            <Link href="/" className="flex items-center gap-2.5" aria-label="EMADRASSA home">
+            <Link href="/" className="flex items-center gap-2.5" aria-label="Alnahda Academy home">
               <KhatamMark className="h-7 w-7" color="#D4AF37" />
               <span className="font-display text-2xl font-semibold tracking-tight text-ivory">
-                EMADRASSA
+                Alnahda Academy
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">

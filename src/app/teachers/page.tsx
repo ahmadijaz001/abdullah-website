@@ -11,7 +11,7 @@ import { teachers } from "@/data/teachers";
 export const metadata = buildMetadata({
   title: "Our Teachers — Certified Quran & Islamic Studies Instructors",
   description:
-    "Meet EMADRASSA's certified Quran and Islamic studies teachers — qualified male and female instructors, many with Ijazah, teaching one-on-one to students worldwide.",
+    "Meet Alnahda Academy's certified Quran and Islamic studies teachers — qualified male and female instructors, many with Ijazah, teaching one-on-one to students worldwide.",
   path: "/teachers",
   keywords: [
     "certified Quran teachers online",

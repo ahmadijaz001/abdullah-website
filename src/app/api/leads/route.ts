@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   ]);
 
   const followUp = whatsappLink(
-    `Assalamu Alaikum, this is ${lead.name}. I just requested a free trial for ${lead.course} on emadrassa.com.`
+    `Assalamu Alaikum, this is ${lead.name}. I just requested a free trial for ${lead.course} on alnahdaacademy.com.`
   );
 
   return NextResponse.json({ ok: true, whatsapp: followUp });

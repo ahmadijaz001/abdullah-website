@@ -9,7 +9,7 @@ import { pricingPolicy } from "@/config/pricing";
 export const metadata = buildMetadata({
   title: "Terms & Conditions",
   description:
-    "The terms and conditions governing your use of the EMADRASSA website and enrolment in our online classes.",
+    "The terms and conditions governing your use of the Alnahda Academy website and enrolment in our online classes.",
   path: "/terms",
 });
 
@@ -38,7 +38,7 @@ export default function TermsPage() {
 
           <h2>1. Our services</h2>
           <p>
-            EMADRASSA provides one-on-one online Quran and Islamic studies classes with certified
+            Alnahda Academy provides one-on-one online Quran and Islamic studies classes with certified
             teachers. Class scheduling, teacher matching and curricula are arranged with you after
             enrolment.
           </p>
@@ -84,7 +84,7 @@ export default function TermsPage() {
 
           <h2>7. Limitation of liability</h2>
           <p>
-            To the fullest extent permitted by law, EMADRASSA shall not be liable for any indirect or
+            To the fullest extent permitted by law, Alnahda Academy shall not be liable for any indirect or
             consequential loss arising from the use of our website or services. Nothing in these
             terms excludes liability that cannot be excluded by law.
           </p>

@@ -34,7 +34,7 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return buildMetadata({ title: "Article not found", description: "" });
   return buildMetadata({
-    title: post.seoTitle.replace(" | EMADRASSA", ""),
+    title: post.seoTitle.replace(" | Alnahda Academy", ""),
     description: post.metaDescription,
     path: `/blog/${post.slug}`,
     keywords: post.keywords,

@@ -10,7 +10,7 @@ import { pricingPolicy } from "@/config/pricing";
 export const metadata = buildMetadata({
   title: "Book Your Free Trial — 3 Free Quran Classes",
   description:
-    "Book 3 free one-on-one Quran trial classes with a certified EMADRASSA teacher. No card required, no obligation. For kids, adults, sisters and reverts worldwide.",
+    "Book 3 free one-on-one Quran trial classes with a certified Alnahda Academy teacher. No card required, no obligation. For kids, adults, sisters and reverts worldwide.",
   path: "/free-trial",
   keywords: [
     "free Quran trial class",
@@ -30,7 +30,7 @@ const reasons = [
 const steps = [
   { icon: CalendarCheck, title: "Submit the form", body: "Share your goals and preferred times. It takes two minutes." },
   { icon: UserCheck, title: "We match & schedule", body: "We pair you with the right teacher and confirm your slots, often within 24 hours." },
-  { icon: GraduationCap, title: "Attend your free classes", body: "Experience EMADRASSA first-hand, then choose a plan if it's right for you." },
+  { icon: GraduationCap, title: "Attend your free classes", body: "Experience Alnahda Academy first-hand, then choose a plan if it's right for you." },
 ];
 
 export default function FreeTrialPage() {
@@ -39,7 +39,7 @@ export default function FreeTrialPage() {
       <PageHero
         eyebrow="Free trial"
         title="Start with 3 free classes"
-        lead="Experience a real one-on-one lesson with a certified teacher before you commit a single penny. This is the easiest way to see if EMADRASSA is right for you or your child."
+        lead="Experience a real one-on-one lesson with a certified teacher before you commit a single penny. This is the easiest way to see if Alnahda Academy is right for you or your child."
         breadcrumbs={[{ name: "Free Trial", path: "/free-trial" }]}
       >
         <TrustBadges variant="dark" className="mt-8 justify-start" />

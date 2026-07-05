@@ -1,8 +1,8 @@
 {
-  "name": "emadrassa",
+  "name": "alnahdaacademy",
   "version": "0.1.0",
   "private": true,
-  "description": "EMADRASSA — premium online Islamic education platform (Quran & Islamic studies, 1-on-1, certified teachers).",
+  "description": "Alnahda Academy — premium online Islamic education platform (Quran & Islamic studies, 1-on-1, certified teachers).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

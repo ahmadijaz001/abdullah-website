@@ -11,7 +11,7 @@ import { blogPosts, blogCategories, getRecentPosts } from "@/data/blog";
 export const metadata = buildMetadata({
   title: "Blog — Quran & Islamic Learning Tips",
   description:
-    "Practical articles on learning the Quran online, Tajweed, Hifz, Arabic, Islamic studies, parenting, new Muslims and Ramadan — from the EMADRASSA team.",
+    "Practical articles on learning the Quran online, Tajweed, Hifz, Arabic, Islamic studies, parenting, new Muslims and Ramadan — from the Alnahda Academy team.",
   path: "/blog",
   keywords: ["Quran learning blog", "Islamic learning tips", "how to learn Quran"],
 });

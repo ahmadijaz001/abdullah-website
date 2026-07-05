@@ -9,7 +9,7 @@ import { pricingPolicy } from "@/config/pricing";
 /** Final call-to-action band — reused across pages. */
 export function CtaBand({
   title = "Start with 3 free trial classes",
-  subtitle = "Meet a certified teacher, experience a one-on-one class, and see the EMADRASSA difference. No payment, no pressure.",
+  subtitle = "Meet a certified teacher, experience a one-on-one class, and see the Alnahda Academy difference. No payment, no pressure.",
 }: {
   title?: string;
   subtitle?: string;

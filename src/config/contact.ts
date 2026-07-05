@@ -10,18 +10,18 @@ export const contactConfig = {
   whatsappNumber: "923120045566",
 
   whatsappDefaultMessage:
-    "Assalamu Alaikum, I would like to learn more about EMADRASSA courses.",
+    "Assalamu Alaikum, I would like to learn more about Alnahda Academy courses.",
 
   // Public phone (matches the WhatsApp number). TODO(owner): update email below.
   phoneDisplay: "+92 312 0045566",
   phoneHref: "+923120045566",
 
-  email: "info@emadrassa.com",
-  // Internal address that receives new-lead notifications.
-  adminEmail: "admin@emadrassa.com",
+  email: "info@alnahdaacademy.com",
+  // Internal address that receives new-lead notifications (form submissions).
+  adminEmail: "ahmaaddkhann@gmail.com",
   // The "from" address transactional emails are sent as.
   // Must be a verified domain in Resend. TODO(owner).
-  fromEmail: "EMADRASSA <noreply@emadrassa.com>",
+  fromEmail: "Alnahda Academy <noreply@alnahdaacademy.com>",
 
   // Optional physical/registered address shown in footer + LocalBusiness schema.
   address: {

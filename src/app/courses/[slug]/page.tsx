@@ -32,7 +32,7 @@ export async function generateMetadata({
   const course = getCourse(slug);
   if (!course) return buildMetadata({ title: "Course not found", description: "" });
   return buildMetadata({
-    title: course.seoTitle.replace(" | EMADRASSA", ""),
+    title: course.seoTitle.replace(" | Alnahda Academy", ""),
     description: course.metaDescription,
     path: `/courses/${course.slug}`,
     keywords: course.keywords,
@@ -93,7 +93,7 @@ export default async function CoursePage({
               <Button asChild variant="whatsapp" size="lg">
                 <a
                   href={whatsappLink(
-                    `Assalamu Alaikum, I'm interested in the ${course.name} course at EMADRASSA.`
+                    `Assalamu Alaikum, I'm interested in the ${course.name} course at Alnahda Academy.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

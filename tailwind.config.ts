@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 /**
- * EMADRASSA design system — tokens mirror /src/app/globals.css CSS variables.
+ * Alnahda Academy design system — tokens mirror /src/app/globals.css CSS variables.
  * Brand: emerald + royal gold on ivory, navy deep-contrast. Premium, quiet, disciplined.
  */
 const config: Config = {
