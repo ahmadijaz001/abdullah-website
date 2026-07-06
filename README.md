@@ -75,6 +75,34 @@ The typed `Lead` model lives in `src/lib/lead-schema.ts`.
 
 ---
 
+## 🗂️ CMS — manage everything at `/admin`
+
+Courses, teachers, blog posts & categories, testimonials, leads and images are all editable from a built-in admin panel at **`/admin`**, backed by Supabase. The public site reads from Supabase with a static fallback to `/src/data`, so it can never break — and every admin save revalidates the live pages instantly (no redeploy).
+
+**One-time setup:**
+
+1. **Create the tables** — open the Supabase dashboard → SQL editor and run
+   [`supabase/schema.sql`](./supabase/schema.sql) (if you haven't already), then
+   [`supabase/cms-schema.sql`](./supabase/cms-schema.sql). This also creates the public
+   `media` storage bucket for image uploads.
+2. **Set the env vars** (in `.env.local` and on Vercel):
+   - `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (secret key — server only)
+   - `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` (publishable key — used by the admin sign-in)
+3. **Create your admin user** — Supabase → Authentication → Users → *Add user*
+   (email + password, check “Auto confirm”). Anyone with a Supabase auth user can access `/admin`.
+4. **Import the existing content** into the database:
+
+   ```bash
+   node scripts/migrate-content.mjs
+   ```
+
+   Idempotent and non-destructive — it skips anything already in the database, so it never
+   overwrites edits made in the admin panel.
+
+**How it works:** `/admin` is protected by Supabase Auth (middleware in `src/middleware.ts`). All writes go through server actions (`src/app/admin/actions.ts`) validated with zod (`src/lib/cms-schemas.ts`) using the service-role key. The public site reads through `src/lib/cms.ts` (published rows only) with ISR (`revalidate = 300`) plus instant revalidation on save. Leads gain a status pipeline (new → contacted → trial booked → enrolled / closed), notes and CSV export.
+
+---
+
 ## ▲ Deploy to Vercel
 
 1. Push this repo to GitHub/GitLab/Bitbucket.

@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { courseSlugs } from "@/data/courses";
-import { blogSlugs, blogCategories, blogPosts } from "@/data/blog";
+import { getCourseSlugList, getAllBlogPosts, getAllBlogCategories } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
   const now = new Date();
+  const [courseSlugs, blogPosts, blogCategories] = await Promise.all([
+    getCourseSlugList(),
+    getAllBlogPosts(),
+    getAllBlogCategories(),
+  ]);
 
   const staticRoutes = [
     "",
@@ -41,15 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const postRoutes = blogSlugs.map((slug) => {
-    const post = blogPosts.find((p) => p.slug === slug);
-    return {
-      url: `${base}/blog/${slug}`,
-      lastModified: post ? new Date(post.datePublished) : now,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    };
-  });
+  const postRoutes = blogPosts.map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    lastModified: new Date(post.datePublished),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
 
   return [...staticRoutes, ...courseRoutes, ...categoryRoutes, ...postRoutes];
 }

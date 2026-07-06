@@ -5,8 +5,16 @@ import type { BlogPost } from "@/data/blog";
 import { getCategory, formatDate } from "@/data/blog";
 import { Badge } from "@/components/ui/badge";
 
+function slugToTitle(slug: string): string {
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function BlogCard({ post }: { post: BlogPost }) {
-  const category = getCategory(post.category);
+  // Static lookup first; CMS-created categories fall back to a title-cased slug.
+  const category = getCategory(post.category) ?? {
+    slug: post.category,
+    name: slugToTitle(post.category),
+  };
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden">

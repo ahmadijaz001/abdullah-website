@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { leadSchema, type LeadInput } from "@/lib/lead-schema";
 import { ageGroups, countries } from "@/config/form-data";
-import { courseOptions } from "@/data/courses";
+import { courseOptions as staticCourseOptions } from "@/data/courses";
 import { whatsappLink } from "@/config/contact";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,8 @@ type LeadFormProps = {
   /** Heading shown above the form (full variant). */
   title?: string;
   subtitle?: string;
+  /** Course picker options (from the CMS); falls back to the static list. */
+  courseOptions?: string[];
 };
 
 function FieldError({ msg }: { msg?: string }) {
@@ -39,6 +41,7 @@ export function LeadForm({
   className,
   title,
   subtitle,
+  courseOptions = staticCourseOptions,
 }: LeadFormProps) {
   const compact = variant === "compact";
   const [serverError, setServerError] = React.useState<string | null>(null);

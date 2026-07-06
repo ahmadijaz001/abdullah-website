@@ -2,13 +2,18 @@
 
 import * as React from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { testimonials } from "@/data/testimonials";
+import { testimonials as staticTestimonials, type Testimonial } from "@/data/testimonials";
 import { StarRating } from "@/components/shared/star-rating";
 import { cn } from "@/lib/utils";
 
-export function TestimonialCarousel() {
+export function TestimonialCarousel({
+  items = staticTestimonials,
+}: {
+  /** Testimonials to show (from the CMS); falls back to the static list. */
+  items?: Testimonial[];
+}) {
   const [index, setIndex] = React.useState(0);
-  const count = testimonials.length;
+  const count = items.length;
 
   const go = React.useCallback(
     (dir: number) => setIndex((i) => (i + dir + count) % count),
@@ -25,7 +30,7 @@ export function TestimonialCarousel() {
     return () => window.clearInterval(t);
   }, [paused, go]);
 
-  const t = testimonials[index];
+  const t = items[index];
 
   return (
     <div
@@ -68,7 +73,7 @@ export function TestimonialCarousel() {
         </button>
 
         <div className="flex items-center gap-2">
-          {testimonials.map((_, i) => (
+          {items.map((_, i) => (
             <button
               key={i}
               type="button"

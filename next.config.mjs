@@ -8,6 +8,8 @@ const nextConfig = {
       // own image host / Vercel Blob and remove unused patterns before launch.
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "plus.unsplash.com" },
+      // Supabase Storage (CMS "media" bucket uploads).
+      { protocol: "https", hostname: "*.supabase.co" },
     ],
   },
 };
