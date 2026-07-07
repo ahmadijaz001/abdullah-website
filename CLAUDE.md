@@ -1,0 +1,79 @@
+# CLAUDE.md — Alnahda Academy
+
+Premium online Islamic academy (Quran & Islamic studies, 1-on-1 classes) — marketing / lead-gen site with a built-in CMS. Next.js 15 App Router · TypeScript · Tailwind v3 · shadcn-style components · Supabase.
+
+## Commands
+
+```bash
+npm run dev                       # dev server (localhost:3000)
+npm run build                     # production build — run this to verify changes
+node scripts/migrate-content.mjs  # seed/re-seed CMS content (idempotent, skips existing slugs)
+```
+
+## Deployment
+
+- **Vercel**, auto-deploys from GitHub `ahmadijaz001/abdullah-website` branch `main`.
+- Domain `alnahdaacademy.com` (bought at Hostinger, DNS there).
+- Supabase project ref: `ilojthbovzvggcqcalzi`.
+- Env vars (in `.env.local` and Vercel): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server only), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (admin login), `RESEND_API_KEY` (email — NOT configured yet).
+
+## Architecture map
+
+```
+src/app/(site)/…          Public pages (home, courses, blog, teachers, testimonials,
+                          pricing, contact, free-trial, register, legal). The (site)
+                          layout holds ALL marketing chrome (header/footer/popups).
+src/app/admin/…           CMS panel. login/ is public; (dashboard)/ is auth-guarded.
+src/app/admin/actions.ts  All CMS mutations (server actions; zod-validated; service-role).
+src/app/api/leads/        Lead submission endpoint.
+src/middleware.ts         Protects /admin via Supabase Auth session cookie.
+src/lib/cms.ts            Public-site data access: Supabase first → static /src/data fallback.
+src/lib/cms-schemas.ts    Zod schemas for everything the admin panel saves.
+src/lib/supabase/         server.ts (ssr client + admin client + requireAdmin/assertAdmin),
+                          client.ts (browser client, login only).
+src/lib/lead-schema.ts    Lead zod schema shared client+server; leads-store.ts writes to DB.
+src/components/admin/     Admin forms (course/teacher/post/testimonial), leads table,
+                          media grid, image-upload, shared fields.tsx primitives.
+src/components/shared/    Public UI (course-card, blog-card, teacher-card, page-hero, faq…).
+src/config/*              Owner-editable constants: site, contact, pricing, counters, nav.
+src/data/*                Static content arrays — now the FALLBACK + type source only.
+supabase/schema.sql       leads table.  supabase/cms-schema.sql — CMS tables + media bucket.
+```
+
+## CMS (live since 2026-07-06)
+
+- Content (18 courses, 20 blog posts, teachers, testimonials, blog categories) lives in
+  **Supabase**, edited at **/admin** (Supabase Auth; any auth user = admin).
+- Tables: `courses`, `teachers`, `blog_posts`, `blog_categories`, `testimonials` — each with
+  `status` (draft/published) + `sort_order`; `leads` has `status` pipeline + `notes`.
+  Blog post bodies are jsonb block arrays: `{h2}` / `{p}` / `{ul}`.
+- Images upload to the public `media` storage bucket (admin Media page / image-upload component).
+- Public pages use ISR (`revalidate = 300`) and every admin save calls
+  `revalidatePath("/", "layout")` → edits go live instantly, no redeploy.
+- **Fallback rule**: if Supabase env is missing, a table is empty, or a query fails,
+  `src/lib/cms.ts` silently serves the static `/src/data` content — the site can never break.
+  Consequence: if you change a content type, update BOTH the DB schema/zod AND the
+  `/src/data` types (they are the type source).
+- Course cards/heroes use the branded SVG cover (`components/brand/`,
+  `shared/course-cover.tsx`), NOT the course `image` field (kept for future use).
+
+## Conventions & gotchas
+
+- **Config-first**: owner-editable values go in `src/config/*`, not inline in pages.
+- Next 15: dynamic route `params` is a **Promise** — always `await params`.
+- Khatam motif is deliberate lightweight SVG — do not reintroduce WebGL/Three.js.
+- WhatsApp links need digits-only numbers → use `whatsappLink()` from `config/contact.ts`.
+- ESLint: `@typescript-eslint/*` rules are NOT loaded — never add
+  `eslint-disable @typescript-eslint/...` comments (the comment itself fails lint).
+  `react/no-unescaped-entities` is enforced — escape apostrophes in JSX.
+- Windows: file moves can hit transient "Permission denied" locks — retry with `Move-Item`.
+- Lead flow degrades gracefully with no env vars (logs to console). Lead notifications
+  go to alnahdaacademy99@gmail.com.
+- SEO: `lib/seo.ts` buildMetadata + `lib/schema.ts` JSON-LD; sitemap/robots driven by
+  `siteConfig.url`.
+- Search `TODO(owner)` for pre-launch placeholders (real teachers, testimonials, legal review).
+
+## Keep this file updated
+
+When adding a feature or changing architecture, update this file (and README's CMS
+section if setup steps change) in the same commit.
