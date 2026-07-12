@@ -200,8 +200,8 @@ export function LeadsTable({ initialLeads }: { initialLeads: LeadRow[] }) {
                     <a href={`mailto:${l.email}`} className="block text-emerald hover:underline" onClick={(e) => e.stopPropagation()}>
                       {l.email}
                     </a>
-                    <a href={`tel:${l.phone}`} className="text-xs text-muted-foreground hover:underline" onClick={(e) => e.stopPropagation()}>
-                      {l.phone}
+                    <a href={`tel:${l.phone}`} className="mt-0.5 block font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      {l.phone || "—"}
                     </a>
                   </td>
                   <td className="px-4 py-3">{l.country}</td>

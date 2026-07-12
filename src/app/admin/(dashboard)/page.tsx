@@ -20,7 +20,7 @@ async function recentLeads(): Promise<any[]> {
     const supabase = createSupabaseAdmin();
     const { data } = await supabase
       .from("leads")
-      .select("id,name,email,course,country,status,created_at")
+      .select("id,name,email,phone,course,country,status,created_at")
       .order("created_at", { ascending: false })
       .limit(6);
     return data ?? [];
@@ -114,6 +114,7 @@ export default async function AdminDashboard() {
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Phone</th>
                 <th className="px-4 py-3">Course</th>
                 <th className="px-4 py-3">Country</th>
                 <th className="px-4 py-3">Status</th>
@@ -122,7 +123,7 @@ export default async function AdminDashboard() {
             <tbody>
               {latest.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-muted-foreground">
+                  <td colSpan={7} className="px-4 py-6 text-center text-muted-foreground">
                     No leads yet.
                   </td>
                 </tr>
@@ -134,6 +135,11 @@ export default async function AdminDashboard() {
                   </td>
                   <td className="px-4 py-3 font-medium text-ink">{l.name}</td>
                   <td className="px-4 py-3">{l.email}</td>
+                  <td className="whitespace-nowrap px-4 py-3">
+                    <a href={`tel:${l.phone}`} className="text-emerald hover:underline">
+                      {l.phone}
+                    </a>
+                  </td>
                   <td className="px-4 py-3">{l.course}</td>
                   <td className="px-4 py-3">{l.country}</td>
                   <td className="px-4 py-3">
