@@ -4,7 +4,6 @@ import { getCourseSlugList, getAllBlogPosts, getAllBlogCategories } from "@/lib/
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
-  const now = new Date();
   const [courseSlugs, blogPosts, blogCategories] = await Promise.all([
     getCourseSlugList(),
     getAllBlogPosts(),
@@ -26,21 +25,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
   ].map((path) => ({
     url: `${base}${path}`,
-    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
 
   const courseRoutes = courseSlugs.map((slug) => ({
     url: `${base}/courses/${slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
 
   const categoryRoutes = blogCategories.map((c) => ({
     url: `${base}/blog/category/${c.slug}`,
-    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.5,
   }));
