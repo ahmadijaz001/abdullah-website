@@ -55,24 +55,27 @@ export function createSupabaseAdmin() {
   });
 }
 
-/** Redirects to /admin/login unless a signed-in Supabase user exists. */
+/**
+ * Redirects to /admin/login unless a signed-in Supabase user exists.
+ * Uses getClaims() (local JWT verification) instead of getUser() — the
+ * middleware already does the authoritative server-side check on every
+ * /admin request, so this avoids a second network round-trip per page.
+ */
 export async function requireAdmin() {
   if (!hasAuthEnv()) redirect("/admin/login");
   const supabase = await createSupabaseServer();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login");
-  return user;
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims) redirect("/admin/login");
+  return { id: claims.sub, email: (claims.email as string | undefined) ?? "" };
 }
 
 /** Non-redirecting guard for server actions: throws instead. */
 export async function assertAdmin() {
   if (!hasAuthEnv()) throw new Error("Supabase auth is not configured.");
   const supabase = await createSupabaseServer();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not authorized.");
-  return user;
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims) throw new Error("Not authorized.");
+  return { id: claims.sub, email: (claims.email as string | undefined) ?? "" };
 }

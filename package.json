@@ -4,7 +4,7 @@
   "private": true,
   "description": "Alnahda Academy — premium online Islamic education platform (Quran & Islamic studies, 1-on-1, certified teachers).",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
