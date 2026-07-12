@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Check, Target, Users, Clock, BarChart3, ArrowRight, MessageCircle } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -110,12 +111,23 @@ export default async function CoursePage({
             </div>
           </div>
           <div className="relative aspect-[16/11] overflow-hidden rounded-3xl shadow-lift ring-1 ring-gold/20">
-            <CourseCover
-              slug={course.slug}
-              name={course.name}
-              category={course.category}
-              large
-            />
+            {course.image ? (
+              <Image
+                src={course.image}
+                alt={course.imageAlt || `${course.name} course`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            ) : (
+              <CourseCover
+                slug={course.slug}
+                name={course.name}
+                category={course.category}
+                large
+              />
+            )}
           </div>
         </div>
       </section>

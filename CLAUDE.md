@@ -54,12 +54,17 @@ supabase/schema.sql       leads table.  supabase/cms-schema.sql — CMS tables +
   `src/lib/cms.ts` silently serves the static `/src/data` content — the site can never break.
   Consequence: if you change a content type, update BOTH the DB schema/zod AND the
   `/src/data` types (they are the type source).
-- Course cards/heroes use the branded SVG cover (`components/brand/`,
-  `shared/course-cover.tsx`), NOT the course `image` field (kept for future use).
+- Course cards/heroes show the course `image` when set (uploaded/pasted in /admin),
+  otherwise fall back to the branded SVG cover (`components/brand/`,
+  `shared/course-cover.tsx`). Legacy Unsplash placeholder URLs were cleared from the
+  `courses` table on 2026-07-12 so the fallback stays in effect until the owner uploads.
 
 ## Conventions & gotchas
 
 - **Config-first**: owner-editable values go in `src/config/*`, not inline in pages.
+- Admin auth: `src/middleware.ts` is the authoritative per-request check (`getUser()`,
+  network). `requireAdmin`/`assertAdmin` only verify the JWT locally via `getClaims()`
+  for speed — do not remove the middleware matcher for `/admin`.
 - Next 15: dynamic route `params` is a **Promise** — always `await params`.
 - Khatam motif is deliberate lightweight SVG — do not reintroduce WebGL/Three.js.
 - WhatsApp links need digits-only numbers → use `whatsappLink()` from `config/contact.ts`.

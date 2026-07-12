@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { Course } from "@/data/courses";
 import { plans, formatPrice } from "@/config/pricing";
@@ -13,12 +14,22 @@ export function CourseCard({ course }: { course: Course }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
-        <CourseCover
-          slug={course.slug}
-          name={course.name}
-          category={course.category}
-          className="transition-transform duration-500 group-hover:scale-[1.04]"
-        />
+        {course.image ? (
+          <Image
+            src={course.image}
+            alt={course.imageAlt || `${course.name} course`}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : (
+          <CourseCover
+            slug={course.slug}
+            name={course.name}
+            category={course.category}
+            className="transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
