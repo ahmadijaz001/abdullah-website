@@ -8,6 +8,7 @@ import {
   Newspaper,
   Quote,
   Image as ImageIcon,
+  Settings,
   ExternalLink,
   LogOut,
 } from "lucide-react";
@@ -28,6 +29,7 @@ const nav = [
   { href: "/admin/blog", label: "Blog", icon: Newspaper },
   { href: "/admin/testimonials", label: "Testimonials", icon: Quote },
   { href: "/admin/media", label: "Media", icon: ImageIcon },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -5,12 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { mainNav } from "@/config/nav";
-import { whatsappLink } from "@/config/contact";
 import { Button } from "@/components/ui/button";
 import { KhatamMark } from "@/components/brand/khatam";
 import { cn } from "@/lib/utils";
 
-export function Header() {
+export function Header({ whatsappHref }: { whatsappHref: string }) {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -68,7 +67,7 @@ export function Header() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <Button asChild variant="ghost" size="sm">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </a>
           </Button>
@@ -108,7 +107,7 @@ export function Header() {
             ))}
             <div className="mt-3 flex flex-col gap-2 pb-2">
               <Button asChild variant="whatsapp">
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-4 w-4" /> WhatsApp Us
                 </a>
               </Button>

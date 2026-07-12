@@ -3,7 +3,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { Section } from "@/components/ui/section";
 import { LegalContent } from "@/components/shared/legal-content";
 import { siteConfig } from "@/config/site";
-import { contactConfig } from "@/config/contact";
+import { getContactSettings } from "@/lib/site-settings";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
@@ -17,7 +17,10 @@ export const metadata = buildMetadata({
 // before launch.
 const lastUpdated = "TODO: set date";
 
-export default function PrivacyPolicyPage() {
+export const revalidate = 300;
+
+export default async function PrivacyPolicyPage() {
+  const contactConfig = await getContactSettings();
   return (
     <>
       <PageHero

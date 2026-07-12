@@ -17,8 +17,9 @@ import { CourseCard } from "@/components/shared/course-card";
 import { CourseCover } from "@/components/shared/course-cover";
 import { CtaBand } from "@/components/shared/cta-band";
 import { getCourseBySlug, getCourseSlugList, getCourseOptionList } from "@/lib/cms";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import { plans, formatPrice, pricingPolicy } from "@/config/pricing";
-import { whatsappLink } from "@/config/contact";
 
 export const revalidate = 300;
 // New CMS-created courses render on demand even if they weren't prebuilt.
@@ -55,9 +56,10 @@ export default async function CoursePage({
   if (!course) notFound();
 
   const plan = plans.find((p) => p.id === course.pricePlanId)!;
-  const [relatedCourses, courseOptions] = await Promise.all([
+  const [relatedCourses, courseOptions, contact] = await Promise.all([
     Promise.all(course.related.map((slug) => getCourseBySlug(slug))),
     getCourseOptionList(),
+    getContactSettings(),
   ]);
   const related = relatedCourses.filter((c): c is NonNullable<typeof c> => Boolean(c));
 
@@ -99,7 +101,8 @@ export default async function CoursePage({
               </Button>
               <Button asChild variant="whatsapp" size="lg">
                 <a
-                  href={whatsappLink(
+                  href={buildWhatsappLink(
+                    contact.whatsappNumber,
                     `Assalamu Alaikum, I'm interested in the ${course.name} course at Alnahda Academy.`
                   )}
                   target="_blank"

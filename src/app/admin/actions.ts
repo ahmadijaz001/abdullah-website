@@ -11,7 +11,9 @@ import {
   blogCategoryCmsSchema,
   blogPostCmsSchema,
   leadUpdateSchema,
+  contactSettingsSchema,
 } from "@/lib/cms-schemas";
+import { SETTINGS_BUCKET, CONTACT_SETTINGS_FILE } from "@/lib/site-settings";
 
 /**
  * Admin server actions — every mutation the CMS performs.
@@ -124,6 +126,31 @@ export async function updateLead(input: unknown): Promise<ActionResult> {
 
 export async function deleteLead(id: string) {
   return deleteRow("leads", id);
+}
+
+/* ── Site settings (JSON in the private "config" bucket) ────────────────── */
+
+export async function saveContactSettings(input: unknown): Promise<ActionResult> {
+  try {
+    await assertAdmin();
+    const parsed = contactSettingsSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: firstZodError(parsed.error) };
+
+    const supabase = createSupabaseAdmin();
+    // First save ever: create the private settings bucket (no-op afterwards).
+    await supabase.storage.createBucket(SETTINGS_BUCKET, { public: false });
+    const { error } = await supabase.storage
+      .from(SETTINGS_BUCKET)
+      .upload(CONTACT_SETTINGS_FILE, JSON.stringify(parsed.data, null, 2), {
+        contentType: "application/json",
+        upsert: true,
+      });
+    if (error) return { ok: false, error: error.message };
+    revalidateSite();
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Something went wrong." };
+  }
 }
 
 /* ── Media (Supabase Storage "media" bucket) ────────────────────────────── */

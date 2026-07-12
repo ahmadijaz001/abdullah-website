@@ -3,17 +3,19 @@ import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Khatam } from "@/components/brand/khatam";
 import { TrustBadges } from "@/components/shared/trust-badges";
-import { whatsappLink } from "@/config/contact";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import { pricingPolicy } from "@/config/pricing";
 
 /** Final call-to-action band — reused across pages. */
-export function CtaBand({
+export async function CtaBand({
   title = "Start with 3 free trial classes",
   subtitle = "Meet a certified teacher, experience a one-on-one class, and see the Alnahda Academy difference. No payment, no pressure.",
 }: {
   title?: string;
   subtitle?: string;
 }) {
+  const contact = await getContactSettings();
   return (
     <section className="relative overflow-hidden bg-emerald-gradient">
       <Khatam opacity={0.12} scale={96} animated />
@@ -27,7 +29,11 @@ export function CtaBand({
             <Link href="/free-trial">Book Your Free Trial</Link>
           </Button>
           <Button asChild variant="whatsapp" size="lg">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <a
+              href={buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <MessageCircle className="h-4 w-4" /> WhatsApp Us
             </a>
           </Button>

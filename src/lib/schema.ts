@@ -3,7 +3,7 @@ import { contactConfig } from "@/config/contact";
 
 /** JSON-LD builders. Keep output plain objects so <JsonLd> can serialise them. */
 
-export function organizationSchema() {
+export function organizationSchema(contact?: { email: string; phoneDisplay: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -12,8 +12,8 @@ export function organizationSchema() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.png`,
     description: siteConfig.description,
-    email: contactConfig.email,
-    telephone: contactConfig.phoneHref,
+    email: contact?.email ?? contactConfig.email,
+    telephone: contact ? `+${contact.phoneDisplay.replace(/\D/g, "")}` : contactConfig.phoneHref,
     sameAs: Object.values(siteConfig.social),
     areaServed: [
       "United States", "United Kingdom", "Canada", "Australia", "New Zealand",

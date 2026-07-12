@@ -2,11 +2,13 @@ import Link from "next/link";
 import { Mail, Phone, MessageCircle } from "lucide-react";
 import { footerNav } from "@/config/nav";
 import { siteConfig } from "@/config/site";
-import { contactConfig, whatsappLink } from "@/config/contact";
+import { getContactSettings, phoneHref } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import { KhatamMark } from "@/components/brand/khatam";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 
-export function Footer() {
+export async function Footer() {
+  const contact = await getContactSettings();
   const year = new Date().getFullYear();
   return (
     <footer className="bg-navy text-ivory/80">
@@ -63,19 +65,19 @@ export function Footer() {
         {/* Contact row */}
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
           <a
-            href={`mailto:${contactConfig.email}`}
+            href={`mailto:${contact.email}`}
             className="inline-flex items-center gap-2 text-ivory/70 hover:text-gold"
           >
-            <Mail className="h-4 w-4 text-gold" /> {contactConfig.email}
+            <Mail className="h-4 w-4 text-gold" /> {contact.email}
           </a>
           <a
-            href={`tel:${contactConfig.phoneHref}`}
+            href={`tel:${phoneHref(contact)}`}
             className="inline-flex items-center gap-2 text-ivory/70 hover:text-gold"
           >
-            <Phone className="h-4 w-4 text-gold" /> {contactConfig.phoneDisplay}
+            <Phone className="h-4 w-4 text-gold" /> {contact.phoneDisplay}
           </a>
           <a
-            href={whatsappLink()}
+            href={buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-ivory/70 hover:text-gold"

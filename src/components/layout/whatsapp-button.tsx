@@ -1,10 +1,12 @@
-import { whatsappLink } from "@/config/contact";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 
 /** Floating WhatsApp button — present on every page via the root layout. */
-export function WhatsAppButton() {
+export async function WhatsAppButton() {
+  const contact = await getContactSettings();
   return (
     <a
-      href={whatsappLink()}
+      href={buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Alnahda Academy on WhatsApp"

@@ -48,6 +48,12 @@ supabase/schema.sql       leads table.  supabase/cms-schema.sql — CMS tables +
   `status` (draft/published) + `sort_order`; `leads` has `status` pipeline + `notes`.
   Blog post bodies are jsonb block arrays: `{h2}` / `{p}` / `{ul}`.
 - Images upload to the public `media` storage bucket (admin Media page / image-upload component).
+- Contact settings (WhatsApp number/message, phone, emails, hours, address) are edited at
+  /admin/settings and stored as `contact.json` in the **private `config` bucket** (no SQL
+  table — created automatically). Read via `lib/site-settings.ts` `getContactSettings()`
+  (fallback: `config/contact.ts`). WhatsApp links are built with `lib/whatsapp.ts`
+  `buildWhatsappLink()`; `config/contact.ts` `whatsappLink()` remains only as the static
+  fallback in `lead-form.tsx`.
 - Public pages use ISR (`revalidate = 300`) and every admin save calls
   `revalidatePath("/", "layout")` → edits go live instantly, no redeploy.
 - **Fallback rule**: if Supabase env is missing, a table is empty, or a query fails,

@@ -26,10 +26,11 @@ import { TestimonialCarousel } from "@/components/shared/testimonial-carousel";
 import { TrustBadges } from "@/components/shared/trust-badges";
 import { CtaBand } from "@/components/shared/cta-band";
 import { getFeaturedCourseList, getFeaturedTeacherList, getAllTestimonials } from "@/lib/cms";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import { videoTestimonial } from "@/data/testimonials";
 import { counters } from "@/config/counters";
 import { plans, formatPrice, pricingPolicy } from "@/config/pricing";
-import { whatsappLink } from "@/config/contact";
 
 export const metadata = buildMetadata({
   title: "Alnahda Academy",
@@ -78,10 +79,11 @@ const why = [
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [featuredCourses, featuredTeachers, testimonials] = await Promise.all([
+  const [featuredCourses, featuredTeachers, testimonials, contact] = await Promise.all([
     getFeaturedCourseList(6),
     getFeaturedTeacherList(4),
     getAllTestimonials(),
+    getContactSettings(),
   ]);
   const standard = plans.find((p) => p.id === "standard")!;
 
@@ -111,7 +113,11 @@ export default async function HomePage() {
                 <Link href="/free-trial">Book Free Trial</Link>
               </Button>
               <Button asChild variant="whatsapp" size="lg">
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <MessageCircle className="h-4 w-4" /> WhatsApp Us
                 </a>
               </Button>

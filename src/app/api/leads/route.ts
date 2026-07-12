@@ -7,7 +7,8 @@ import {
   adminLeadEmail,
   studentConfirmationEmail,
 } from "@/lib/email-templates";
-import { contactConfig, whatsappLink } from "@/config/contact";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
 
@@ -32,10 +33,15 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
+  const contact = await getContactSettings();
+  const defaultWhatsapp = buildWhatsappLink(
+    contact.whatsappNumber,
+    contact.whatsappDefaultMessage
+  );
 
   // Honeypot: silently accept bots without doing any work.
   if (data.company && data.company.length > 0) {
-    return NextResponse.json({ ok: true, whatsapp: whatsappLink() });
+    return NextResponse.json({ ok: true, whatsapp: defaultWhatsapp });
   }
 
   const lead: Lead = {
@@ -57,11 +63,12 @@ export async function POST(req: Request) {
   const admin = adminLeadEmail(lead);
   const student = studentConfirmationEmail(lead);
   await Promise.allSettled([
-    sendEmail({ to: contactConfig.adminEmail, subject: admin.subject, html: admin.html }),
+    sendEmail({ to: contact.adminEmail, subject: admin.subject, html: admin.html }),
     sendEmail({ to: lead.email, subject: student.subject, html: student.html }),
   ]);
 
-  const followUp = whatsappLink(
+  const followUp = buildWhatsappLink(
+    contact.whatsappNumber,
     `Assalamu Alaikum, this is ${lead.name}. I just requested a free trial for ${lead.course} on alnahdaacademy.com.`
   );
 

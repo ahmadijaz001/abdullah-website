@@ -5,11 +5,14 @@ import { UrgencyBanner } from "@/components/layout/urgency-banner";
 import { ExitIntentPopup } from "@/components/layout/exit-intent-popup";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { getContactSettings } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 
 /** Public site layout — all marketing chrome lives here (not on /admin). */
-export default function SiteLayout({
+export default async function SiteLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const contact = await getContactSettings();
   return (
     <>
       {/* Skip link for keyboard users */}
@@ -20,10 +23,12 @@ export default function SiteLayout({
         Skip to content
       </a>
 
-      <JsonLd data={[organizationSchema(), websiteSchema()]} />
+      <JsonLd data={[organizationSchema(contact), websiteSchema()]} />
 
       <UrgencyBanner />
-      <Header />
+      <Header
+        whatsappHref={buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage)}
+      />
       <main id="main">{children}</main>
       <Footer />
 

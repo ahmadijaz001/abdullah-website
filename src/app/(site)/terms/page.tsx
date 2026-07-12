@@ -4,7 +4,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { Section } from "@/components/ui/section";
 import { LegalContent } from "@/components/shared/legal-content";
 import { siteConfig } from "@/config/site";
-import { contactConfig } from "@/config/contact";
+import { getContactSettings } from "@/lib/site-settings";
 import { pricingPolicy } from "@/config/pricing";
 
 export const metadata = buildMetadata({
@@ -18,7 +18,10 @@ export const metadata = buildMetadata({
 // review and adapt it for your jurisdiction and payment processor before launch.
 const lastUpdated = "TODO: set date";
 
-export default function TermsPage() {
+export const revalidate = 300;
+
+export default async function TermsPage() {
+  const contactConfig = await getContactSettings();
   return (
     <>
       <PageHero

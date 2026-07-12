@@ -103,6 +103,19 @@ export const blogPostCmsSchema = z.object({
   status,
 });
 
+export const contactSettingsSchema = z.object({
+  whatsappNumber: z
+    .string()
+    .trim()
+    .regex(/^\d{7,15}$/, "Digits only, international format — e.g. 923120045566."),
+  whatsappDefaultMessage: z.string().trim().min(5, "Message is too short.").max(500),
+  phoneDisplay: z.string().trim().min(6, "Phone is required.").max(30),
+  email: z.string().trim().email("Enter a valid email."),
+  adminEmail: z.string().trim().email("Enter a valid email."),
+  hours: z.string().trim().max(120).default(""),
+  addressLine1: z.string().trim().max(160).default(""),
+});
+
 export const leadUpdateSchema = z.object({
   id: z.string().uuid(),
   status: z.enum(["new", "contacted", "trial_booked", "enrolled", "closed"]),

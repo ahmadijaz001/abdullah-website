@@ -4,7 +4,8 @@ import { PageHero } from "@/components/shared/page-hero";
 import { Section } from "@/components/ui/section";
 import { LeadForm } from "@/components/forms/lead-form";
 import { Button } from "@/components/ui/button";
-import { contactConfig, whatsappLink } from "@/config/contact";
+import { getContactSettings, phoneHref } from "@/lib/site-settings";
+import { buildWhatsappLink } from "@/lib/whatsapp";
 import { getCourseOptionList } from "@/lib/cms";
 
 export const metadata = buildMetadata({
@@ -18,26 +19,30 @@ export const metadata = buildMetadata({
 export const revalidate = 300;
 
 export default async function ContactPage() {
-  const courseOptions = await getCourseOptionList();
+  const [courseOptions, contact] = await Promise.all([
+    getCourseOptionList(),
+    getContactSettings(),
+  ]);
+  const whatsapp = buildWhatsappLink(contact.whatsappNumber, contact.whatsappDefaultMessage);
   const items = [
     {
       icon: MessageCircle,
       label: "WhatsApp (fastest)",
-      value: contactConfig.phoneDisplay,
-      href: whatsappLink(),
+      value: contact.phoneDisplay,
+      href: whatsapp,
       external: true,
     },
     {
       icon: Mail,
       label: "Email",
-      value: contactConfig.email,
-      href: `mailto:${contactConfig.email}`,
+      value: contact.email,
+      href: `mailto:${contact.email}`,
     },
     {
       icon: Phone,
       label: "Phone",
-      value: contactConfig.phoneDisplay,
-      href: `tel:${contactConfig.phoneHref}`,
+      value: contact.phoneDisplay,
+      href: `tel:${phoneHref(contact)}`,
     },
   ];
 
@@ -82,15 +87,15 @@ export default async function ContactPage() {
 
             <div className="mt-6 space-y-2.5 text-sm text-muted-foreground">
               <p className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-gold" /> {contactConfig.hours}
+                <Clock className="h-4 w-4 text-gold" /> {contact.hours}
               </p>
               <p className="inline-flex items-center gap-2">
-                <Globe2 className="h-4 w-4 text-gold" /> {contactConfig.address.line1}
+                <Globe2 className="h-4 w-4 text-gold" /> {contact.addressLine1}
               </p>
             </div>
 
             <Button asChild variant="whatsapp" className="mt-6">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
               </a>
             </Button>
