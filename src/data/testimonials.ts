@@ -63,17 +63,3 @@ export const testimonials: Testimonial[] = [
     course: "Islamic Studies for Kids",
   },
 ];
-
-/**
- * Video testimonial placeholder.
- * TODO(owner): replace with a real testimonial video (e.g. a YouTube embed ID or
- * Vercel-hosted MP4) and a representative poster image.
- */
-export const videoTestimonial = {
-  enabled: true,
-  // Leave youtubeId empty to show the "coming soon" placeholder card.
-  youtubeId: "", // e.g. "dQw4w9WgXcQ"
-  poster:
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=70",
-  quote: "Hear from our families — real stories, real progress.",
-};

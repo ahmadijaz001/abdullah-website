@@ -60,6 +60,10 @@ supabase/schema.sql       leads table.  supabase/cms-schema.sql — CMS tables +
   `src/lib/cms.ts` silently serves the static `/src/data` content — the site can never break.
   Consequence: if you change a content type, update BOTH the DB schema/zod AND the
   `/src/data` types (they are the type source).
+  Exception: **teachers** do NOT fall back when the table is empty (`fallbackWhenEmpty: false`)
+  — deleting the last teacher in /admin hides the home "Our teachers" section and the
+  /teachers grid instead of reviving the sample teachers. (Static samples still show if
+  Supabase env is missing or the query errors.)
 - Course cards/heroes show the course `image` when set (uploaded/pasted in /admin),
   otherwise fall back to the branded SVG cover (`components/brand/`,
   `shared/course-cover.tsx`). Legacy Unsplash placeholder URLs were cleared from the

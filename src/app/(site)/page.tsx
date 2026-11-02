@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   MessageCircle,
@@ -11,7 +10,6 @@ import {
   Globe2,
   Clock,
   LineChart,
-  PlayCircle,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
@@ -28,7 +26,6 @@ import { CtaBand } from "@/components/shared/cta-band";
 import { getFeaturedCourseList, getFeaturedTeacherList, getAllTestimonials } from "@/lib/cms";
 import { getContactSettings } from "@/lib/site-settings";
 import { buildWhatsappLink } from "@/lib/whatsapp";
-import { videoTestimonial } from "@/data/testimonials";
 import { counters } from "@/config/counters";
 import { plans, formatPrice, pricingPolicy } from "@/config/pricing";
 
@@ -226,7 +223,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── 6. TEACHERS PREVIEW ─────────────────────────────────────────── */}
+      {/* ── 6. TEACHERS PREVIEW (hidden until teachers are added in /admin) ── */}
+      {featuredTeachers.length > 0 && (
       <Section>
         <SectionHeading
           eyebrow="Our teachers"
@@ -248,6 +246,7 @@ export default async function HomePage() {
           </Button>
         </div>
       </Section>
+      )}
 
       {/* ── 7. TESTIMONIALS ─────────────────────────────────────────────── */}
       <section className="section bg-ivory">
@@ -260,44 +259,6 @@ export default async function HomePage() {
           <div className="mt-12">
             <TestimonialCarousel items={testimonials} />
           </div>
-
-          {/* Video testimonial block */}
-          {videoTestimonial.enabled && (
-            <div className="mx-auto mt-12 max-w-3xl overflow-hidden rounded-3xl border border-border/70 shadow-soft">
-              <div className="relative aspect-video">
-                {videoTestimonial.youtubeId ? (
-                  <iframe
-                    className="absolute inset-0 h-full w-full"
-                    src={`https://www.youtube-nocookie.com/embed/${videoTestimonial.youtubeId}`}
-                    title="Alnahda Academy student testimonial"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <>
-                    <Image
-                      src={videoTestimonial.poster}
-                      alt="Families learning with Alnahda Academy"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 768px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink/45 text-center text-ivory">
-                      <PlayCircle className="h-14 w-14 text-gold" />
-                      <p className="mt-3 max-w-xs px-4 text-sm">
-                        {videoTestimonial.quote}
-                      </p>
-                      <span className="mt-1 text-xs text-ivory/70">
-                        {/* TODO(owner): add a real testimonial video ID in /data/testimonials.ts */}
-                        Video coming soon
-                      </span>
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 

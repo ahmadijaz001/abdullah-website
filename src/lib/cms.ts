@@ -106,7 +106,18 @@ function rowToPost(r: Row): BlogPost {
 
 /* ── Fetch helpers ──────────────────────────────────────────────────────── */
 
-async function fetchPublished(table: string, orderBy: string, ascending: boolean): Promise<Row[] | null> {
+/**
+ * Returns null (→ static fallback) when Supabase is unavailable or the query
+ * fails. An empty result also falls back unless `fallbackWhenEmpty` is false —
+ * use that for content the owner adds/removes freely, so deleting the last
+ * item in /admin really empties the section instead of reviving sample data.
+ */
+async function fetchPublished(
+  table: string,
+  orderBy: string,
+  ascending: boolean,
+  { fallbackWhenEmpty = true }: { fallbackWhenEmpty?: boolean } = {},
+): Promise<Row[] | null> {
   if (!hasAdminEnv()) return null;
   try {
     const supabase = createSupabaseAdmin();
@@ -114,8 +125,9 @@ async function fetchPublished(table: string, orderBy: string, ascending: boolean
     if (table !== "blog_categories") query = query.eq("status", "published");
     const { data, error } = await query;
     if (error) throw error;
-    // Empty table means content was never migrated — use the static files.
-    return data && data.length > 0 ? data : null;
+    // Empty table usually means content was never migrated — use the static files.
+    if (!data || data.length === 0) return fallbackWhenEmpty ? null : [];
+    return data;
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error(`[cms] falling back to static data for "${table}":`, err);
@@ -153,7 +165,7 @@ export async function getCourseOptionList(): Promise<string[]> {
 /* ── Teachers ───────────────────────────────────────────────────────────── */
 
 export const getAllTeachers = cache(async (): Promise<Teacher[]> => {
-  const rows = await fetchPublished("teachers", "sort_order", true);
+  const rows = await fetchPublished("teachers", "sort_order", true, { fallbackWhenEmpty: false });
   return rows ? rows.map(rowToTeacher) : staticTeachers;
 });
 

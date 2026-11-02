@@ -51,18 +51,16 @@ export default async function TeachersPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {teachers.map((t, i) => (
-            <Reveal key={t.slug} delay={(i % 4) * 0.07}>
-              <TeacherCard teacher={t} />
-            </Reveal>
-          ))}
-        </div>
-
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          {/* TODO(owner): add your full, verified teaching team with real photos and credentials. */}
-          Showing a sample of our team. We&apos;re continually growing our faculty of certified teachers.
-        </p>
+        {/* Teacher profiles appear only once they're added (and published) in /admin. */}
+        {teachers.length > 0 && (
+          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {teachers.map((t, i) => (
+              <Reveal key={t.slug} delay={(i % 4) * 0.07}>
+                <TeacherCard teacher={t} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </Section>
 
       <section className="section bg-ivory">
