@@ -1,26 +1,39 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Amiri } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 
-// Font subsetting + CSS variables (wired to tailwind.config fontFamily).
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// Self-hosted font files (src/app/fonts) + CSS variables (wired to
+// tailwind.config fontFamily). Kept local so builds never depend on
+// fetching from Google Fonts. Latin subset for display/sans, Arabic for Amiri.
+const display = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/plus-jakarta-sans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const arabic = Amiri({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
+const arabic = localFont({
+  src: [
+    { path: "./fonts/amiri-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/amiri-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-arabic",
   display: "swap",
 });

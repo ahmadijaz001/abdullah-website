@@ -76,6 +76,8 @@ supabase/schema.sql       leads table.  supabase/cms-schema.sql — CMS tables +
   network). `requireAdmin`/`assertAdmin` only verify the JWT locally via `getClaims()`
   for speed — do not remove the middleware matcher for `/admin`.
 - Next 15: dynamic route `params` is a **Promise** — always `await params`.
+- Fonts are self-hosted in `src/app/fonts` via `next/font/local` (Google Fonts fetch at
+  build time failed on Vercel) — don't switch back to `next/font/google`.
 - Khatam motif is deliberate lightweight SVG — do not reintroduce WebGL/Three.js.
 - WhatsApp links need digits-only numbers → use `whatsappLink()` from `config/contact.ts`.
 - ESLint: `@typescript-eslint/*` rules are NOT loaded — never add
